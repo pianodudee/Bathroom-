@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathroom Tile Calculator — Floors, Shower Walls, Waste &amp; Boxes | BathPlan</title>
+<meta name="description" content="Calculate bathroom tile for floors and shower walls with honest waste rates: 10% straight, 15% diagonal, 20% herringbone. Includes thinset, grout, boxes, and backer board.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bathroom Tile Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Enter room and shower dimensions, tile size, and pattern to calculate tile quantity with waste, boxes, thinset, grout, and backer board."}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much tile waste should I add for a bathroom shower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add at least 10 percent for a straight pattern on floors and walls, 12 to 15 percent for staggered or diagonal layouts, and around 20 percent for herringbone. Waste covers cuts at walls and drains, chipped or broken pieces, and the spares you will want years later when one tile cracks and the original dye lot is discontinued."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my tile calculator need two different dimensions for the same tile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because tile is sold by nominal size in inches but coverage depends on actual area. A nominal 12 by 24 inch tile is often slightly smaller, and mosaic sheets are sold per sheet rather than per piece. Entering both length and width lets the calculator divide your square footage by the area of one tile instead of guessing from marketing names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deduct the shower door opening from wall tile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For ordering, no. This calculator deliberately counts full-height shower walls without deducting doors, niches, or windows. The overage becomes your cutting allowance and spares. If your quote itemizes tile by the box, keep the extra boxes unopened and ask the retailer about returns before you order, since policies vary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much thinset and grout does a bathroom tile job need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a planning rule, budget roughly one 50 pound bag of thinset per 45 square feet of tile and one 25 pound bag of grout per 60 square feet, using more grout for mosaics and narrow joints. Actual coverage depends on trowel notch size, tile thickness, and substrate flatness, so confirm bag coverage on the product label before ordering."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap header-in">
+<a class="brand" href="/">Bath<span>Plan</span> Calculators</a>
+<nav class="main" aria-label="Main">
+<a href="/tub-to-shower-conversion-calculator">Tub-to-Shower</a>
+<a href="/walk-in-shower-size-calculator">Walk-In Shower</a>
+<a href="/bathroom-tile-calculator">Tile Calculator</a>
+<a href="/bathroom-remodel-cost-estimator">Cost Estimator</a>
+<a href="/faq">FAQ</a><a href="/about">About</a>
+</nav></div></header>
+
+<main class="wrap">
+<p class="breadcrumbs"><a href="/">Home</a> › Bathroom Tile Calculator</p>
+<p class="eyebrow">Bathroom tile calculator</p>
+<h1>Bathroom Tile Calculator</h1>
+<p class="lede">Floors plus full-height shower walls, with pattern waste, boxes, thinset, and grout — sized so you buy once, from one dye lot.</p>
+
+<section class="tool-card" aria-label="Bathroom tile calculator">
+<p class="tool-now">Start here — no sign-up needed</p>
+<div class="tool-grid">
+<div>
+<div class="fields two">
+<label class="f">Floor length (feet)<input id="tile-floor-l" type="number" value="8" min="1" step="0.5" inputmode="decimal"></label>
+<label class="f">Floor width (feet)<input id="tile-floor-w" type="number" value="5" min="1" step="0.5" inputmode="decimal"></label>
+<label class="f">Shower wall width (feet)<input id="tile-shower-w" type="number" value="5" min="2" step="0.5" inputmode="decimal"></label>
+<label class="f">Shower depth (feet)<input id="tile-shower-d" type="number" value="3" min="2" step="0.5" inputmode="decimal"></label>
+<label class="f">Shower wall height (feet)<input id="tile-shower-h" type="number" value="8" min="6" max="10" step="0.5" inputmode="decimal"></label>
+<label class="f">Tile preset<select id="tile-preset"><option value="12x24">12×24 in floor/wall tile</option><option value="12x12">12×12 in</option><option value="8x8">8×8 in</option><option value="6x6">6×6 in</option><option value="3x6">3×6 in subway</option><option value="mosaic">2×2 in mosaic</option></select></label>
+<label class="f">Tile length (inches)<input id="tile-l" type="number" value="24" min="1" inputmode="decimal"></label>
+<label class="f">Tile width (inches)<input id="tile-w" type="number" value="12" min="1" inputmode="decimal"></label>
+<label class="f">Layout pattern
+<select id="tile-pattern"><option value="straight">Straight grid — 10% waste</option><option value="staggered">Staggered / offset — 12% waste</option><option value="diagonal">Diagonal — 15% waste</option><option value="herringbone">Herringbone — 20% waste</option></select></label>
+<label class="f">Box coverage (sq ft per box)<input id="tile-box" type="number" value="15" min="1" inputmode="decimal"><small>Printed on the tile box — check yours.</small></label>
+</div>
+</div>
+<div class="result" id="tile-result" aria-live="polite"></div>
+</div>
+</section>
+
+<section>
+<h2>What your result means</h2>
+<p id="tile-interpretation-text">Waste is not padding: cuts at walls and the drain, broken pieces, and spares for later repairs consume the margin, and diagonal or herringbone patterns consume more. Order all your tile at once from one dye lot — tiles from different batches can differ visibly in shade and caliber — and store a labeled spare box where it will not get damp.</p>
+</section>
+
+<div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+<section>
+<h2>Formula and assumptions</h2>
+<div class="formula">
+<p>Floor area is length × width. Shower wall area is (shower width + 2 × shower depth) × wall height — three walls, because an alcove shower has a back wall and two side walls; the fourth side is the entry and glass. No deduction is taken for the door opening, niches, or the showerhead wall penetrations: that deliberate overage becomes your cutting allowance and your repair spares, and it is cheaper than a second trip for a discontinued dye lot. Purchased square footage is net area × (1 + waste rate), where waste is 10% for straight grid, 12% staggered, 15% diagonal, and 20% herringbone. Boxes are purchased area ÷ your box coverage, rounded up, and the tile count is what those boxes contain: boxes × box coverage × 144 ÷ (tile length × tile width) — always use the coverage printed on your chosen tile&rsquo;s box, not a generic number, because mosaic sheets and large-format tile pack very differently.</p>
+<ul>
+<li><strong>Thinset:</strong> about one 50 lb bag per 45 sq ft (trowel-dependent; large tile needs a larger notch and more mortar).</li>
+<li><strong>Grout:</strong> about one 25 lb bag per 60 sq ft at standard joints; mosaics and 1/16 in joints versus 1/4 in joints move this a lot — check the bag&rsquo;s coverage chart.</li>
+<li><strong>Backer board:</strong> total net area ÷ 32 sq ft per 4×8 ft sheet under tile floors and walls in wet areas, plus waterproofing membrane over it in the shower.</li>
+<li><strong>Tax:</strong> excluded throughout; this tool counts materials, not labor.</li>
+</ul>
+<p><strong>Limitations.</strong> Nominal tile sizes are usually slightly under actual (a &ldquo;12×24&rdquo; is often 11.8×23.8 in), which is absorbed by grout joints — another reason the waste margin matters. Curved or irregular rooms, chair-rail borders, and picture-frame shower niches all change cut counts; measure repeat patterns (mosaic sheets, hex tiles) by the sheet/box the manufacturer sells. If you are tiling a tub-to-shower conversion, run this tool after the <a href="/tub-to-shower-conversion-calculator">tub-to-shower converter</a> so wall heights match. Our guide to <a href="/guides/bathroom-tile-waste-guide/">why a tile calculator needs 10–15% waste</a> explains cuts, spares, and batch color variation in full. As a worked check: a 40 sq ft floor plus 88 sq ft of shower walls is 128 sq ft net, so a diagonal layout at 15% waste orders 147.2 sq ft before box rounding — pattern choice alone can move your purchase by a full box, which is exactly the kind of difference this tool exists to surface before you reach the tile aisle.</p>
+</div>
+</section>
+
+<section>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How much tile waste should I add for a bathroom shower?</h3><p>Add at least 10 percent for a straight pattern on floors and walls, 12 to 15 percent for staggered or diagonal layouts, and around 20 percent for herringbone. Waste covers cuts at walls and drains, chipped or broken pieces, and the spares you will want years later when one tile cracks and the original dye lot is discontinued.</p></div>
+<div class="faq-item"><h3>Why does my tile calculator need two different dimensions for the same tile?</h3><p>Because tile is sold by nominal size in inches but coverage depends on actual area. A nominal 12 by 24 inch tile is often slightly smaller, and mosaic sheets are sold per sheet rather than per piece. Entering both length and width lets the calculator divide your square footage by the area of one tile instead of guessing from marketing names.</p></div>
+<div class="faq-item"><h3>Should I deduct the shower door opening from wall tile?</h3><p>For ordering, no. This calculator deliberately counts full-height shower walls without deducting doors, niches, or windows. The overage becomes your cutting allowance and spares. If your quote itemizes tile by the box, keep the extra boxes unopened and ask the retailer about returns before you order, since policies vary.</p></div>
+<div class="faq-item"><h3>How much thinset and grout does a bathroom tile job need?</h3><p>As a planning rule, budget roughly one 50 pound bag of thinset per 45 square feet of tile and one 25 pound bag of grout per 60 square feet, using more grout for mosaics and narrow joints. Actual coverage depends on trowel notch size, tile thickness, and substrate flatness, so confirm bag coverage on the product label before ordering.</p></div>
+</section>
+
+<section class="lead-box">
+<h2>Get 2–3 local quotes for bathroom tiling</h2>
+<p>Share your ZIP and scope, and we&rsquo;ll match your tile project to local installers. Submitting only opens a pre-filled email to our team.</p>
+<form data-mailto="hello@bathplan.example" data-subject="Bathroom tile quote request">
+<div class="fields two">
+<label class="f">ZIP code<input name="ZIP" type="text" inputmode="numeric" autocomplete="postal-code" required></label>
+<label class="f">Best email<input name="Email" type="email" autocomplete="email" required></label>
+<label class="f">Project<input name="Project" type="text" value="Bathroom tile installation"></label>
+<label class="f">Timeline<select name="Timeline"><option>Just researching</option><option>1–3 months</option><option>Ready now</option></select></label>
+</div>
+<p><button class="btn" type="submit">Request local quotes</button></p>
+<p class="fine form-note">Free to request. We reply by email; connect your lead-partner endpoint here before launch.</p>
+</form>
+</section>
+<p class="small" style="margin-top:16px">Related: <a href="/tub-to-shower-conversion-calculator">Tub-to-shower conversion calculator</a> · <a href="/walk-in-shower-size-calculator">Walk-in shower size calculator</a> · <a href="/bathroom-remodel-cost-estimator">Bathroom remodel cost estimator</a></p>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="foot-grid"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a><a href="/privacy">Privacy Policy</a></div>
+<p class="small">© 2026 BathPlan Calculators. Planning estimates only — confirm with licensed local professionals.</p>
+</div></footer>
+<script src="/assets/tools.js" defer></script>
+</body>
+</html>

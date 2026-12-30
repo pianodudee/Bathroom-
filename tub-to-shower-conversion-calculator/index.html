@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tub-to-Shower Conversion Calculator — Cost, Drain &amp; Shopping List | BathPlan</title>
+<meta name="description" content="Convert a 60x32 tub to a shower with a real shopping list: feasibility verdict, budget range, drain-relocation cost, waterproofing quantities, and formulas shown. Free, no sign-up.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tub-to-Shower Conversion Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Enter tub dimensions, drain distance, and wall condition to get a tub-to-shower feasibility verdict, planning budget range, and shopping list."}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a tub-to-shower conversion cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard tub-to-shower conversion typically runs $3,000 to $8,000 depending on whether you choose a prefab kit or tile, whether the drain must be relocated, the waterproofing system used, and local labor rates. The biggest hidden costs are waterproofing repair behind the old tub and threshold leveling for a curbless or low-threshold entry, so ask for those lines itemized in quotes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a 60 by 32 inch tub to a walk-in shower without moving the drain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes. A 60 by 32 inch tub is a standard alcove footprint, so an alcove shower of the same size can often connect to the existing drain if the trap, venting, and floor slope check out. A larger walk-in shower in the 36 by 48 inch class cannot fit that footprint without expanding into the room and likely moving plumbing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a permit for a tub-to-shower conversion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many jurisdictions require a permit when you change fixtures, move a drain, or alter waterproofing and framing, even if the new shower sits in the same footprint as the old tub. Permit rules vary by city and county, so check with your local building department before demolition and keep the permit card visible for inspectors and future resale paperwork."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a tub-to-shower conversion take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A straightforward prefab-kit conversion in an existing alcove often takes two to four working days once materials are on site. Tiled conversions, drain relocations, and substrate repairs found after demolition commonly stretch the job to one to two weeks, especially when tile adhesive and grout need cure time before the shower can be used."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap header-in">
+<a class="brand" href="/">Bath<span>Plan</span> Calculators</a>
+<nav class="main" aria-label="Main">
+<a href="/tub-to-shower-conversion-calculator">Tub-to-Shower</a>
+<a href="/walk-in-shower-size-calculator">Walk-In Shower</a>
+<a href="/bathroom-tile-calculator">Tile Calculator</a>
+<a href="/bathroom-remodel-cost-estimator">Cost Estimator</a>
+<a href="/faq">FAQ</a><a href="/about">About</a>
+</nav></div></header>
+
+<main class="wrap">
+<p class="breadcrumbs"><a href="/">Home</a> › Tub-to-Shower Conversion Calculator</p>
+<p class="eyebrow">Tub to shower conversion</p>
+<h1>Tub-to-Shower Conversion Calculator</h1>
+<p class="lede">Measure your tub, tell us where the drain would go, and get a feasibility verdict plus a shopping list — not just a price.</p>
+
+<!-- Module 1: tool (above the fold) -->
+<section class="tool-card" aria-label="Tub-to-shower conversion calculator">
+<p class="tool-now">Start here — no sign-up needed</p>
+<div class="tool-grid">
+<div>
+<div class="fields two">
+<label class="f">Tub length (inches)<input id="tub-length" type="number" value="60" min="40" max="96" inputmode="numeric"></label>
+<label class="f">Tub width (inches)<input id="tub-width" type="number" value="32" min="24" max="48" inputmode="numeric"></label>
+<label class="f">Shower configuration
+<select id="tub-layout"><option value="alcove">Alcove — same footprint</option><option value="bench">Alcove with bench</option><option value="corner">Corner layout</option></select></label>
+<label class="f">New material
+<select id="tub-material"><option value="kit">Prefab shower kit</option><option value="tile">Tile with glass</option><option value="curbless">Tile, curbless entry</option></select></label>
+<label class="f">Drain position
+<select id="tub-drain"><option value="same">Same position as tub drain</option><option value="near">Moves, but within 3 ft</option><option value="far">Moves more than 3 ft</option></select><small>Distance from the existing tub drain to the new shower drain.</small></label>
+<label class="f">Wall / subfloor behind tub
+<select id="tub-waterproofing"><option value="good">Looks sound, no leaks</option><option value="unknown">Unknown — never opened up</option><option value="damaged">Soft spots, mold, or leaks</option></select></label>
+</div>
+</div>
+<div class="result" id="tub-result" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- Module 2: result interpretation -->
+<section>
+<h2>What your result means</h2>
+<p id="tub-interpretation-text">A 60 by 32 inch tub can typically be replaced with a standard alcove shower in the same footprint. If the drain must move more than 3 ft, add roughly $900–$1,600 to the budget for a new trap arm, correct slope, and possible joist work. Waterproofing repair behind the old tub is the biggest hidden cost and should be listed separately in quotes.</p>
+</section>
+
+<!-- AdSense slot: reserved height prevents CLS. Insert ad code here (below the fold on tool pages). -->
+<div class="ad-slot" aria-hidden="true">Advertisement</div>
+
+<!-- Module 3: formula and assumptions -->
+<section>
+<h2>Formula and assumptions</h2>
+<div class="formula">
+<p>This calculator deliberately uses only inputs you can perceive with a tape measure — tub length and width, how far the drain moves, the condition behind the tub, and whether you choose a prefab kit, tiled glass shower, or curbless tile entry. The budget range starts from a base band for the material choice (prefab kit roughly $3,200–$6,500; tiled with glass $5,500–$9,500; curbless tile $7,000–$12,000), then adds the drain-relocation allowance ($250–$500 within 3 ft; $900–$1,600 beyond 3 ft), a bench allowance ($300–$700), and a substrate-repair allowance if the wall behind the tub is unknown ($400–$800) or visibly damaged ($800–$1,500). Tax is excluded, and ranges are national planning bands — local labor rates shift them, which is why the itemized shopping list matters more than the total.</p>
+<ul>
+<li><strong>Wall area:</strong> (tub length + 2 × tub width) × 96 inches ÷ 144 — three alcove walls at 8 ft high. Backer board sheets are wall area ÷ 32 sq ft (a 4×8 ft sheet), rounded up.</li>
+<li><strong>Waterproofing area:</strong> wall area + shower floor area, using sheet or liquid membrane with taped corners and seams.</li>
+<li><strong>Floor area:</strong> length × width ÷ 144, before slope cuts to the drain.</li>
+<li><strong>Drain slope rule of thumb:</strong> 1/4 inch per foot toward the drain — the reason moves over 3 ft can require joist notching or a raised trap arm.</li>
+<li><strong>Not included:</strong> permits, glass enclosure beyond basic panels in the tile option, moving the toilet or vanity, and electrical work. A corner layout changes wall count — treat quantities as a starting list and confirm with your installer.</li>
+</ul>
+<p><strong>Limitations.</strong> This tool cannot see behind your tub. The single most common quote surprise in conversions is hiring the demolition crew, finding rotted sill plates or a moldy subfloor, and discovering the &ldquo;simple swap&rdquo; is now a framing job. The unknown/damaged wall options above exist to price that honestly before demo day. If your tub is a freestanding or whirlpool model, or the drain runs through finished space below, get a plumber&rsquo;s eyes on it before budgeting — those cases break the alcove assumptions. For sizing the replacement itself, pair this tool with the <a href="/walk-in-shower-size-calculator">walk-in shower size calculator</a>, and for tile quantities use the <a href="/bathroom-tile-calculator">bathroom tile calculator</a>. We also explain the cost drivers in depth in our guide to <a href="/guides/hidden-costs-tub-to-shower/">hidden costs of a tub-to-shower conversion</a>.</p>
+</div>
+</section>
+
+<!-- Module 4: FAQ (matching FAQPage JSON-LD in the head) -->
+<section>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How much does a tub-to-shower conversion cost?</h3><p>A standard tub-to-shower conversion typically runs $3,000 to $8,000 depending on whether you choose a prefab kit or tile, whether the drain must be relocated, the waterproofing system used, and local labor rates. The biggest hidden costs are waterproofing repair behind the old tub and threshold leveling for a curbless or low-threshold entry, so ask for those lines itemized in quotes.</p></div>
+<div class="faq-item"><h3>Can I convert a 60 by 32 inch tub to a walk-in shower without moving the drain?</h3><p>Usually yes. A 60 by 32 inch tub is a standard alcove footprint, so an alcove shower of the same size can often connect to the existing drain if the trap, venting, and floor slope check out. A larger walk-in shower in the 36 by 48 inch class cannot fit that footprint without expanding into the room and likely moving plumbing.</p></div>
+<div class="faq-item"><h3>Do I need a permit for a tub-to-shower conversion?</h3><p>Many jurisdictions require a permit when you change fixtures, move a drain, or alter waterproofing and framing, even if the new shower sits in the same footprint as the old tub. Permit rules vary by city and county, so check with your local building department before demolition and keep the permit card visible for inspectors and future resale paperwork.</p></div>
+<div class="faq-item"><h3>How long does a tub-to-shower conversion take?</h3><p>A straightforward prefab-kit conversion in an existing alcove often takes two to four working days once materials are on site. Tiled conversions, drain relocations, and substrate repairs found after demolition commonly stretch the job to one to two weeks, especially when tile adhesive and grout need cure time before the shower can be used.</p></div>
+</section>
+
+<!-- Module 5: next action -->
+<section class="lead-box">
+<h2>Get 2–3 local quotes for a tub-to-shower conversion</h2>
+<p>Tell us your ZIP and project details and we&rsquo;ll match your conversion scope to local contractors. Submitting only opens a pre-filled email to our team — no obligation, and your details are never shown on the page.</p>
+<form data-mailto="hello@bathplan.example" data-subject="Tub-to-shower quote request">
+<div class="fields two">
+<label class="f">ZIP code<input name="ZIP" type="text" inputmode="numeric" autocomplete="postal-code" required></label>
+<label class="f">Best email<input name="Email" type="email" autocomplete="email" required></label>
+<label class="f">Project<input name="Project" type="text" value="Tub-to-shower conversion"></label>
+<label class="f">Timeline<select name="Timeline"><option>Just researching</option><option>1–3 months</option><option>Ready now</option></select></label>
+</div>
+<p><button class="btn" type="submit">Request local quotes</button></p>
+<p class="fine form-note">Free to request. We reply by email; connect your lead-partner endpoint here before launch.</p>
+</form>
+</section>
+<p class="small" style="margin-top:16px">Related: <a href="/walk-in-shower-size-calculator">Walk-in shower size calculator</a> · <a href="/bathroom-tile-calculator">Bathroom tile calculator</a> · <a href="/bathroom-remodel-cost-estimator">Bathroom remodel cost estimator</a></p>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="foot-grid"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a><a href="/privacy">Privacy Policy</a></div>
+<p class="small">© 2026 BathPlan Calculators. Planning estimates only — confirm with licensed local professionals.</p>
+</div></footer>
+<script src="/assets/tools.js" defer></script>
+</body>
+</html>
